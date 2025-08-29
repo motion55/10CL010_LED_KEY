@@ -1,0 +1,48 @@
+//-------------------------------------------------------------
+//Design unit : LED_blink.
+//Filename	  : LED_blink.v 
+//Author	  : BOOKEDA
+//Date		  : 2011-7-15
+//Version	  : V1.0
+//Function	  :	By continuously changing the LED intensity, the LED 
+//				appears to "glow". ;
+//
+//PIn Designed :
+//	DEVICE 			clk	         LED	
+//	EP4CE10E 	   PIN23 	      		
+//
+//-------------------------------------------------------------
+module LED_KEY(clk, LED1,LED2,LED3,LED4,LED5,LED6);
+input clk;                      //System clock = 100.00MHz
+output LED1,LED2,LED3,LED4,LED5,LED6;   //LED
+reg [27:0] cnt;                 //create a binary counter
+always @(posedge clk) 
+if(cnt<28'b1100000000000000000000000000)
+	cnt<=cnt+1;
+	else cnt<=28'h0;
+//wire [4:0] PWM_input = cnt[23] ? cnt[22:18] : ~cnt[22:18];
+reg [5:0] PWM;
+
+always@(posedge clk)
+case(cnt[27:25])
+	3'b000:PWM<=6'b111110;
+	3'b001:PWM<=6'b111101;
+	3'b010:PWM<=6'b111011;
+	3'b011:PWM<=6'b110111;
+	3'b100:PWM<=6'b101111;
+	3'b101:PWM<=6'b011111;
+	default:PWM<=PWM;
+endcase
+
+
+//always @(posedge clk) 
+//	PWM <= PWM[4:0]+PWM_input;
+assign LED1 = PWM[0];
+assign LED2 = PWM[2];
+assign LED3 = PWM[4];
+
+assign LED4 = PWM[1];
+assign LED5 = PWM[3];
+assign LED6 = PWM[5];
+
+endmodule

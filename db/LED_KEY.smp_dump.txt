@@ -1,0 +1,5 @@
+
+State Machine - |LED_KEY|delaystate
+Name delaystate.delay 
+delaystate.en 0 
+delaystate.delay 1 

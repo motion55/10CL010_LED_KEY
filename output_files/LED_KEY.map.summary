@@ -1,0 +1,14 @@
+Analysis & Synthesis Status : Successful - Mon Sep 10 16:08:26 2018
+Quartus Prime Version : 17.0.0 Build 595 04/25/2017 SJ Lite Edition
+Revision Name : LED_KEY
+Top-level Entity Name : LED_KEY
+Family : Cyclone 10 LP
+Total logic elements : 60
+    Total combinational functions : 55
+    Dedicated logic registers : 47
+Total registers : 47
+Total pins : 9
+Total virtual pins : 0
+Total memory bits : 0
+Embedded Multiplier 9-bit elements : 0
+Total PLLs : 0
